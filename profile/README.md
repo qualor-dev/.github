@@ -15,7 +15,7 @@ Code quality, AI code review and dependency vulnerability tracking in one self-h
     fetch-depth: 0
     persist-credentials: false
     ref: ${{ github.event.pull_request.head.sha || github.sha }}
-- uses: qualor-dev/scan-action@v0.17
+- uses: qualor-dev/scan-action@v0.18
   with:
     server-url: ${{ vars.QUALOR_URL }}
     token: ${{ secrets.QUALOR_TOKEN }}
@@ -28,6 +28,8 @@ Run the server with Docker in a few minutes: [quick start](https://qualor.dev/do
 - **GitLab, GitHub and Azure DevOps**, cloud or self-hosted: review comments, AI review and fix
   pull requests on each.
 - **AI code review on your own model**: threads, one-click suggestions and answers to replies.
+- **Qualor in VS Code**: your Qualor server's issues on the files you open, with Qualor's rules,
+  secret detection and Python checks as you type and save.
 - **Dependency vulnerabilities in the releases you ship**: your main branch and released versions
   are re-checked against fresh vulnerability data with no new scan, and your team triages each
   vulnerability once, with VEX reasons.
