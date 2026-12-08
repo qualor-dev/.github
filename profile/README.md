@@ -1,8 +1,8 @@
 # Qualor
 
-**Three tools. One server.**
+**One quality server. For code people and agents write.**
 
-Code quality, AI code review and dependency vulnerability tracking in one self-hosted server: quality gates on new code, an AI reviewer on your own model for merge and pull requests on GitLab, GitHub and Azure DevOps, and new vulnerabilities flagged in the releases you already shipped. Free, with no lines-of-code licence.
+Every merge request on GitLab, GitHub and Azure DevOps checked against its task, its tests and your quality gate: quality gates on new code, an AI reviewer on your own model, the code and the test for every requirement of the linked task, and new vulnerabilities flagged in the releases you already shipped. Free, with no lines-of-code licence.
 
 [Website](https://qualor.dev) · [Documentation](https://qualor.dev/docs) ·
 [Live demo](https://review.qualor.dev)
@@ -15,7 +15,7 @@ Code quality, AI code review and dependency vulnerability tracking in one self-h
     fetch-depth: 0
     persist-credentials: false
     ref: ${{ github.event.pull_request.head.sha || github.sha }}
-- uses: qualor-dev/scan-action@v0.18
+- uses: qualor-dev/scan-action@v0.19
   with:
     server-url: ${{ vars.QUALOR_URL }}
     token: ${{ secrets.QUALOR_TOKEN }}
@@ -28,6 +28,10 @@ Run the server with Docker in a few minutes: [quick start](https://qualor.dev/do
 - **GitLab, GitHub and Azure DevOps**, cloud or self-hosted: review comments, AI review and fix
   pull requests on each.
 - **AI code review on your own model**: threads, one-click suggestions and answers to replies.
+- **The task, checked**: every requirement of the linked GitHub or GitLab issue, Azure Boards work
+  item or Jira issue, with the code and the test behind it.
+- **Tests, protected**: a test switched off, a finding silenced or a folder excluded fails the gate
+  until a person says yes. Your AI agent cannot accept it through MCP.
 - **Qualor in VS Code**: your Qualor server's issues on the files you open, with Qualor's rules,
   secret detection and Python checks as you type and save.
 - **Dependency vulnerabilities in the releases you ship**: your main branch and released versions
