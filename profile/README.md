@@ -15,7 +15,7 @@ Every merge request on GitLab, GitHub and Azure DevOps checked against its task,
     fetch-depth: 0
     persist-credentials: false
     ref: ${{ github.event.pull_request.head.sha || github.sha }}
-- uses: qualor-dev/scan-action@v0.19
+- uses: qualor-dev/scan-action@v0.20
   with:
     server-url: ${{ vars.QUALOR_URL }}
     token: ${{ secrets.QUALOR_TOKEN }}
@@ -32,14 +32,19 @@ Run the server with Docker in a few minutes: [quick start](https://qualor.dev/do
   item or Jira issue, with the code and the test behind it.
 - **Tests, protected**: a test switched off, a finding silenced or a folder excluded fails the gate
   until a person says yes. Your AI agent cannot accept it through MCP.
-- **Qualor in VS Code**: your Qualor server's issues on the files you open, with Qualor's rules,
-  secret detection and Python checks as you type and save.
+- **Local agent checks (`qualor check`)**: Stop hooks for Claude Code and OpenHands catch security
+  issues, bugs, leaked secrets and weakened tests on uncommitted changes before the agent finishes,
+  with no server required.
+- **Qualor in VS Code and Visual Studio**: your Qualor server's issues and quality gate in your
+  editor, with Qualor's security rules, secret detection and live local checks as you type and
+  save.
 - **Dependency vulnerabilities in the releases you ship**: your main branch and released versions
   are re-checked against fresh vulnerability data with no new scan, and your team triages each
   vulnerability once, with VEX reasons.
 - **Fix merge requests**: on a click, or by themselves for new vulnerabilities, Qualor opens the
   merge request that bumps a vulnerable dependency, lockfile included. You review and merge.
-- **SBOM upload and where used**: track container images and software you do not build, and find
+- **SBOM upload and where used**: track container images and software you do not build, point
+  existing Dependency-Track upload steps straight at Qualor with the drop-in SBOM API, and find
   every project, branch and version that uses a package.
 - **Jira or Azure Boards**: code issues and vulnerabilities become Jira issues or Azure Boards work
   items, with their status beside each finding.
