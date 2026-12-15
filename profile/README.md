@@ -1,70 +1,46 @@
 # Qualor
 
-**One quality server. For code people and agents write.**
+**Stop paying for lines of code.**
 
-Every merge request on GitLab, GitHub and Azure DevOps checked against its task, its tests and your quality gate: quality gates on new code, an AI reviewer on your own model, the code and the test for every requirement of the linked task, and new vulnerabilities flagged in the releases you already shipped. Free, with no lines-of-code licence.
+Qualor is a self-hosted SonarQube alternative for GitHub, GitLab and Azure DevOps.
+Run quality gates on branches and pull requests, check coverage and track security issues.
+Community is free for commercial use, with unlimited projects, developers and lines of code.
 
-[Website](https://qualor.dev) · [Documentation](https://qualor.dev/docs) ·
-[Live demo](https://review.qualor.dev)
+[Get started free](https://qualor.dev/docs/quick-start?utm_source=github&utm_medium=referral&utm_campaign=profile) ·
+[Live demo](https://review.qualor.dev) ·
+[Compare with SonarQube](https://qualor.dev/sonarqube-alternative?utm_source=github&utm_medium=referral&utm_campaign=profile) ·
+[Plans and pricing](https://qualor.dev/enterprise?utm_source=github&utm_medium=referral&utm_campaign=profile#pricing)
 
-## Start in one step
+## Before you renew SonarQube
 
-```yaml
-- uses: actions/checkout@v4
-  with:
-    fetch-depth: 0
-    persist-credentials: false
-    ref: ${{ github.event.pull_request.head.sha || github.sha }}
-- uses: qualor-dev/scan-action@v0.20
-  with:
-    server-url: ${{ vars.QUALOR_URL }}
-    token: ${{ secrets.QUALOR_TOKEN }}
-```
+**1 million lines or 10 million.** Business costs **$4,900 a year** for one production instance,
+including SSO, audit logs, vulnerability alerts and SBOM export. Enterprise costs **$12,000 per
+production instance per year** and adds SCIM, SIEM streaming and portfolio and compliance reports.
 
-Run the server with Docker in a few minutes: [quick start](https://qualor.dev/docs/quick-start).
+1. [Compare your renewal quote](https://qualor.dev/sonarqube-alternative?utm_source=github&utm_medium=referral&utm_campaign=profile#calculator) over one and three years. Your figures stay in your browser.
+2. [Run Qualor with Docker](https://qualor.dev/docs/quick-start?utm_source=github&utm_medium=referral&utm_campaign=profile) and [preview the import](https://qualor.dev/docs/migrate-from-sonarqube?utm_source=github&utm_medium=referral&utm_campaign=profile). See which gates, profiles and rules map without changing either server.
+3. [Add the GitHub Action](https://github.com/qualor-dev/scan-action) to one repository. Compare both tools on the same pull request before you switch.
 
-## What you get
+[See sample exports](https://qualor.dev/enterprise?utm_source=github&utm_medium=referral&utm_campaign=profile#samples) ·
+[Try Business free for 30 days](https://qualor.dev/trial?plan=business&utm_source=github&utm_medium=referral&utm_campaign=profile) ·
+[Try Enterprise free for 30 days](https://qualor.dev/trial?plan=enterprise&utm_source=github&utm_medium=referral&utm_campaign=profile)
 
-- **GitLab, GitHub and Azure DevOps**, cloud or self-hosted: review comments, AI review and fix
-  pull requests on each.
-- **AI code review on your own model**: threads, one-click suggestions and answers to replies.
-- **The task, checked**: every requirement of the linked GitHub or GitLab issue, Azure Boards work
-  item or Jira issue, with the code and the test behind it.
-- **Tests, protected**: a test switched off, a finding silenced or a folder excluded fails the gate
-  until a person says yes. Your AI agent cannot accept it through MCP.
-- **Local agent checks (`qualor check`)**: Stop hooks for Claude Code and OpenHands catch security
-  issues, bugs, leaked secrets and weakened tests on uncommitted changes before the agent finishes,
-  with no server required.
-- **Qualor in VS Code and Visual Studio**: your Qualor server's issues and quality gate in your
-  editor, with Qualor's security rules, secret detection and live local checks as you type and
-  save.
-- **Dependency vulnerabilities in the releases you ship**: your main branch and released versions
-  are re-checked against fresh vulnerability data with no new scan, and your team triages each
-  vulnerability once, with VEX reasons.
-- **Fix merge requests**: on a click, or by themselves for new vulnerabilities, Qualor opens the
-  merge request that bumps a vulnerable dependency, lockfile included. You review and merge.
-- **SBOM upload and where used**: track container images and software you do not build, point
-  existing Dependency-Track upload steps straight at Qualor with the drop-in SBOM API, and find
-  every project, branch and version that uses a package.
-- **Jira or Azure Boards**: code issues and vulnerabilities become Jira issues or Azure Boards work
-  items, with their status beside each finding.
-- **Quality gates on new code** for every merge request and pull request, with review comments on
-  the changed lines.
-- **Security analysis** with Qualor's own taint rules for JavaScript, TypeScript, Python, Java, Go
-  and C#, plus secrets, infrastructure as code, vulnerable dependencies and licence policy.
-- **Your AI agent fixes what Qualor finds**: connect Claude Code, Cursor or any MCP client with one
-  URL.
-- **Slack and Microsoft Teams** notifications and a weekly security digest.
-- **Set up in minutes**: pick your GitLab, GitHub or Azure DevOps repositories, and Qualor opens
-  the pull request that adds the scan to CI.
-- **Migrate from SonarQube** in one command.
+## AI review in a real pull request
+
+**50 invoices. Zero exported rows.** In our demo pull request,
+[Qualor caught a CSV export that skipped the last page](https://github.com/qualor-dev/invoices-demo/pull/2#discussion_r4400363157)
+but kept the total. When the developer asked whether the fix could wait,
+[the reviewer explained the impact on accounting](https://github.com/qualor-dev/invoices-demo/pull/2#discussion_r4400390335).
+AI review and Task check are optional in Community and run on a model you choose.
 
 ## Repositories
 
 | Repository | What it is |
 | --- | --- |
-| [qualor](https://github.com/qualor-dev/qualor) | The server, the scanner, the CLI and the web UI |
+| [qualor](https://github.com/qualor-dev/qualor) | Server, scanner, CLI, web UI, editor extensions and coding agent hooks |
 | [scan-action](https://github.com/qualor-dev/scan-action) | The GitHub Action |
+| [qualor-rules](https://github.com/qualor-dev/qualor-rules) | Source-available security and code quality rules |
+| [invoices-demo](https://github.com/qualor-dev/invoices-demo) | A public pull request with Qualor's review |
 | [gitlab.com/qualor/qualor](https://gitlab.com/qualor/qualor) | The GitLab CI/CD component |
 
 Images on Docker Hub: [`qualor/server`](https://hub.docker.com/r/qualor/server),
