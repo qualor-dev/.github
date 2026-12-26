@@ -13,13 +13,13 @@ Community is free for commercial use, with unlimited projects, developers and li
 
 ## Before you renew SonarQube
 
-**1 million lines or 10 million.** Business costs **$4,900 a year** for one production instance,
-including SSO, audit logs, vulnerability alerts and SBOM export. Enterprise costs **$12,000 per
-production instance per year** and adds SCIM, SIEM streaming and portfolio and compliance reports.
-
 1. [Compare your renewal quote](https://qualor.dev/sonarqube-alternative?utm_source=github&utm_medium=referral&utm_campaign=profile#calculator) over one and three years. Your figures stay in your browser.
 2. [Run Qualor with Docker](https://qualor.dev/docs/quick-start?utm_source=github&utm_medium=referral&utm_campaign=profile) and [preview the import](https://qualor.dev/docs/migrate-from-sonarqube?utm_source=github&utm_medium=referral&utm_campaign=profile). See which gates, profiles and rules map without changing either server.
 3. [Add the GitHub Action](https://github.com/qualor-dev/scan-action) to one repository. Compare both tools on the same pull request before you switch.
+
+Business adds SSO, audit logs, vulnerability alerts and SBOM export. Enterprise adds SCIM, SIEM
+streaming and portfolio and compliance reports. Both are priced per production instance, never by
+seat or line of code.
 
 [See sample exports](https://qualor.dev/enterprise?utm_source=github&utm_medium=referral&utm_campaign=profile#samples) ·
 [Try Business free for 30 days](https://qualor.dev/trial?plan=business&utm_source=github&utm_medium=referral&utm_campaign=profile) ·
